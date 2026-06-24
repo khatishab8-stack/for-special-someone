@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="weather-container">
+        <header>
+            <h1>🌤️ Weather Dashboard</h1>
+            <p class="tagline">Get weather updates for your favorite locations</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Enter city name (e.g., London, New York, Tokyo)..."
+                    autocomplete="off"
+                >
+                <button onclick="searchWeather()">Search</button>
+            </div>
+            <button id="locationBtn" class="location-btn" onclick="getLocationWeather()" title="Get weather for your current location">📍 My Location</button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error" class="error-message hidden"></div>
+
+        <!-- Current Weather -->
+        <div id="currentWeather" class="current-weather hidden">
+            <div class="weather-header">
+                <div class="location-info">
+                    <h2 id="cityName"></h2>
+                    <p id="datetime"></p>
+                </div>
+                <div class="weather-icon-large">
+                    <div id="weatherIcon" class="icon-large"></div>
+                </div>
+            </div>
+
+            <div class="temperature-section">
+                <div class="temp-display">
+                    <span id="temperature" class="temperature"></span>
+                    <span class="unit">°C</span>
+                </div>
+                <p id="weatherDescription" class="weather-description"></p>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-card">
+                    <span class="icon">💧</span>
+                    <span class="label">Humidity</span>
+                    <span id="humidity" class="value"></span>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">💨</span>
+                    <span class="label">Wind Speed</span>
+                    <span id="windSpeed" class="value"></span>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">🌡️</span>
+                    <span class="label">Feels Like</span>
+                    <span id="feelsLike" class="value"></span>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">🔽</span>
+                    <span class="label">Pressure</span>
+                    <span id="pressure" class="value"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div id="forecast" class="forecast hidden">
+            <h3>📅 5-Day Forecast</h3>
+            <div id="forecastCards" class="forecast-cards"></div>
+        </div>
+
+        <!-- Saved Cities -->
+        <div id="savedCitiesSection" class="saved-cities hidden">
+            <h3>⭐ Saved Cities</h3>
+            <div id="savedCities" class="saved-cities-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
